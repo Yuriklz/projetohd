@@ -7,7 +7,7 @@
 
 /* Variáveis CSS */
 :root {
-    --color-light : #f4f4f4;
+    --color-light: #f4f4f4;
     --color-dark: #111111;
     --color-orange: #ff6600;
     --color-orange-alpha: rgba(255, 102, 0, .25);
@@ -37,7 +37,8 @@ a:hover {
     color: var(--color-orange);
 }
 
-ul, ol {
+ul,
+ol {
     list-style: none;
 }
 
@@ -46,11 +47,11 @@ ul, ol {
     height: 100vh;
     padding-inline: var(--spacing-lg);
     background-image: linear-gradient(to top, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0.4)),
-    url(../images/motos/banner.jpg);
+        url(../images/motos/banner.jpg);
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;    
+    background-attachment: fixed;
 }
 
 .hero-header {
@@ -101,19 +102,21 @@ ul, ol {
 .icon {
     animation: motinho 2s infinite linear;
 }
+
 /* Animando a moto */
 
 @keyframes motinho {
+
     0%,
     100% {
         transform: translateX(0);
     }
+
     50% {
         transform: translateX(20px);
     }
-    
-}
 
+}
 
 .motos {
     background-color: var(--color-dark);
@@ -125,33 +128,79 @@ ul, ol {
     padding: var(--spacing-lg);
 }
 
-.grid-motos{
-    width: 100%;
+
+.grid-motos {
+    width: 90%;
+    margin: auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-evenly;
     gap: var(--spacing-lg);
-
 }
 
-.moto-item{
+.moto-item {
     width: 30%;
     border: 1px solid var(--color-orange-alpha);
-    box-shadow: 3px 3px 10px var(--color-orange-alpha);
+    box-shadow: 1px 1px 10px var(--color-orange-alpha);
     border-radius: 15px;
     padding: var(--spacing-lg);
     text-align: center;
-    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    transition: .5s;
+    animation: viewAnimation both;
+    animation-timeline: view(70% 20%);
+}
 
+/*animação para os cards */
+@keyframes viewAnimation {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
 
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+.moto-item:hover {
+    scale: 1.1;
 }
 
 .moto-item img {
     width: 70%;
     border-radius: 15px;
+}
 
+.moto-item h3 {
+    font-size: 3vmin;
+}
+
+.moto-item p {
+    width: 70%;
+    text-wrap: balance;
+    line-height: 1.6;
 }
 
 .container {
     min-height: 100vh;
+}
+
+/*Design Responsivo */
+@media(width <=950px) {
+    .moto-item {
+        width: 45%;
+    }
+}
+
+@media(width <=650px) {
+    .moto-item {
+        width: 90%;
+    }
 }
